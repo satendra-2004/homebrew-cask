@@ -12,10 +12,22 @@ cask "clipy-recorder" do
 
   livecheck do
     url "https://clipy.online/api/desktop/download?platform=darwin-aarch64&channel=stable"
+    regex(%r{/v?(\d+(?:\.\d+)+)/Clipy[._-]}i)
     strategy :header_match
   end
 
   auto_updates true
+  depends_on macos: :monterey
 
   app "Clipy.app"
+
+  zap trash: [
+    "~/Library/Application Support/online.clipy.desktop",
+    "~/Library/Caches/online.clipy.desktop",
+    "~/Library/HTTPStorages/online.clipy.desktop",
+    "~/Library/Logs/online.clipy.desktop",
+    "~/Library/Preferences/online.clipy.desktop.plist",
+    "~/Library/Saved Application State/online.clipy.desktop.savedState",
+    "~/Library/WebKit/online.clipy.desktop",
+  ]
 end
